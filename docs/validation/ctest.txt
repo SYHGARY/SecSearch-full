@@ -1,0 +1,77 @@
+UpdateCTestConfiguration  from :<workspace>/validation-build/DartConfiguration.tcl
+Parse Config file:<workspace>/validation-build/DartConfiguration.tcl
+Test project <workspace>/validation-build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: regression
+
+1: Test command: <workspace>/validation-build/bin/SecSearch_regression
+1: Working Directory: <workspace>/validation-build
+1: Test timeout computed to be: 60
+1: PASS RFC4648 Base64 vector
+1: PASS RFC4648 Base64 vector
+1: PASS RFC4648 Base64 vector
+1: PASS RFC4648 Base64 vector
+1: PASS RFC4648 Base64 vector
+1: PASS RFC4648 Base64 vector
+1: PASS RFC4648 Base64 vector
+1: PASS UTF-8 counts code points
+1: PASS Invalid UTF-8 rejected
+1: PASS SM4-CBC boundary roundtrip
+1: PASS SM4-CBC boundary roundtrip
+1: PASS SM4-CBC boundary roundtrip
+1: PASS SM4-CBC boundary roundtrip
+1: PASS SM4-CBC boundary roundtrip
+1: PASS SM4-CBC boundary roundtrip
+1: PASS Fresh IV per encryption
+1: PASS Independent Tag rotation retains old and new verification
+1: PASS Invalid Tag rejected
+1: PASS Bounded queue preserves batch order across four workers
+1: PASS Failed integrity check releases no plaintext
+1: PASS Callback exception propagates after draining
+1: PASS Batch can be reused after callback exception
+1: PASS Concurrent calls on one decryptor do not mix results
+1: PASS Zero queue capacity rejected
+1: PASS Concurrent request IDs are unique in 4000 samples
+1: PASS Destroyed Tag key excluded from verification
+1: 26 checks passed
+1/2 Test #1: regression .......................   Passed    0.02 sec
+test 2
+    Start 2: integration
+
+2: Test command: <workspace>/validation-build/bin/SecSearch_integration
+2: Working Directory: <workspace>/validation-build
+2: Test timeout computed to be: 90
+2: PASS Exact Chinese query
+2: PASS Single-character exact query
+2: PASS Repeated byte-bigram query
+2: PASS Chinese substring query
+2: PASS Single-character fuzzy query rejected
+2: PASS Independent Tag rotation: old and new rows queryable
+2: PASS Write test Tag corruption
+2: PASS Query rejects row with a failed non-selected field Tag
+2: PASS Independent encryption rotation
+2: PASS Index rebuild across encryption versions
+2: PASS Rebuilt index queryable
+2: PASS Eight concurrent independent query callers
+2: PASS Update existing record
+2: PASS Update removes old and installs new exact index
+2: PASS Delete reports missing record accurately
+2: PASS Update reports missing record accurately
+2: PASS Clean own rebuild task
+2: PASS Exhausted pool waits for a returned connection
+2: PASS Returned connection wakes waiter
+2: PASS Exhausted pool respects timeout
+2: PASS Pool shutdown rejects or wakes waiting borrowers
+2: PASS Pool can reinitialize after all guards return
+2: PASS Guard can safely outlive its closed pool
+2/2 Test #2: integration ......................   Passed    1.34 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   1.36 sec

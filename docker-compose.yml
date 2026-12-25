@@ -1,0 +1,41 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}"
+      MYSQL_DATABASE: secsearch
+      MYSQL_USER: secsearch
+      MYSQL_PASSWORD: "${SECSEARCH_PASSWORD:?Set SECSEARCH_PASSWORD in .env}"
+      TZ: Asia/Shanghai
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - ./create_table.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - secsearch-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+  secsearch:
+    build: .
+    image: secsearch:1.1.0
+    depends_on:
+      mysql:
+        condition: service_healthy
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      SECSEARCH_HOST: mysql
+      SECSEARCH_PORT: "3306"
+      SECSEARCH_USER: secsearch
+      SECSEARCH_PASSWORD: "${SECSEARCH_PASSWORD:?Set SECSEARCH_PASSWORD in .env}"
+      SECSEARCH_DB: secsearch
+      KEK_FILE: /etc/secsearch/kek.key
+    volumes:
+      - ./secrets/kek.key:/etc/secsearch/kek.key:ro
+      - ./state:/app/state
+    stdin_open: true
+    tty: true
+volumes:
+  secsearch-db:

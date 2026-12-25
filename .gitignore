@@ -1,0 +1,8 @@
+/build*/
+/secrets/
+/state/
+/.env
+*.key
+.key_rotate_time
+*.log
+/validation-local/

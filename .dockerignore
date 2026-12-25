@@ -1,0 +1,12 @@
+build*/
+secrets/
+state/
+.env
+*.key
+.key_rotate_time
+.git/
+docs/
+benchmarks/
+third_party/
+validation-local/
+*.log
